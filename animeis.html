@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime İstihbaratı — Protokol ve Kurallar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple: #3b0764;
+    --purple-dark: #1a0430;
+    --purple-mid: #5b21b6;
+    --gold: #d4af37;
+    --gold-light: #f4e4a6;
+    --parchment: #f6ecd6;
+    --parchment-dark: #ecdcb8;
+    --ink: #2b1a0f;
+    --red: #b91c1c;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;height:100%;
+    font-family:'EB Garamond', serif;
+    background:var(--purple-dark);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  /* ---------- COVER ---------- */
+  #cover{
+    position:fixed;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 30%, var(--purple-mid) 0%, var(--purple) 55%, var(--purple-dark) 100%);
+    z-index:10;
+    text-align:center;
+    padding:20px;
+    cursor:pointer;
+    transition:opacity .6s ease, visibility .6s ease;
+  }
+  #cover.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+  #cover .frame{
+    border:3px solid var(--gold);
+    outline:1px solid var(--gold);
+    outline-offset:8px;
+    padding:50px 30px;
+    max-width:600px;
+  }
+  #cover h1{
+    font-family:'Cinzel Decorative', serif;
+    color:var(--gold);
+    font-size:2.4em;
+    letter-spacing:2px;
+    margin:0 0 10px;
+    text-shadow:0 0 18px rgba(212,175,55,0.5);
+  }
+  #cover .subtitle{
+    font-family:'Cinzel', serif;
+    color:var(--gold-light);
+    letter-spacing:4px;
+    font-size:0.95em;
+    margin-bottom:30px;
+    text-transform:uppercase;
+  }
+  #cover svg{width:90px;height:90px;margin:10px auto;display:block;}
+  #cover .open-btn{
+    margin-top:30px;
+    font-family:'Cinzel', serif;
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    padding:10px 28px;
+    border-radius:2px;
+    letter-spacing:2px;
+    cursor:pointer;
+    font-size:0.9em;
+    transition:.3s;
+  }
+  #cover .open-btn:hover{background:var(--gold);color:var(--purple-dark);}
+
+  /* ---------- BOOK ---------- */
+  #book{
+    display:none;
+    min-height:100vh;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:30px 14px 100px;
+  }
+  #book.visible{display:flex;}
+  .page-wrap{
+    width:100%;
+    max-width:720px;
+    background:var(--parchment);
+    border:2px solid var(--gold);
+    outline:1px solid rgba(212,175,55,0.4);
+    outline-offset:6px;
+    border-radius:4px;
+    padding:40px 34px;
+    min-height:420px;
+    position:relative;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    background-image:
+      linear-gradient(var(--parchment), var(--parchment)),
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(43,26,15,0.03) 28px);
+    animation:fadeIn .35s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .page-number-tag{
+    font-family:'Cinzel', serif;
+    color:var(--gold);
+    background:var(--purple);
+    display:inline-block;
+    padding:4px 14px;
+    border-radius:2px;
+    font-size:0.75em;
+    letter-spacing:2px;
+    margin-bottom:18px;
+  }
+  .page-wrap h2{
+    font-family:'Cinzel', serif;
+    color:var(--purple);
+    border-bottom:2px solid var(--gold);
+    padding-bottom:10px;
+    font-size:1.5em;
+    margin-top:0;
+  }
+  .page-wrap p{
+    font-size:1.15em;
+    line-height:1.7;
+    color:var(--ink);
+    white-space:pre-line;
+  }
+  .page-wrap .ornament{
+    text-align:center;color:var(--gold);margin-top:30px;letter-spacing:8px;font-size:1.2em;
+  }
+
+  /* ---------- NAV ---------- */
+  #nav{
+    max-width:720px;width:100%;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin-top:20px;flex-wrap:wrap;
+  }
+  #nav button{
+    font-family:'Cinzel', serif;
+    background:var(--purple);
+    color:var(--gold-light);
+    border:1px solid var(--gold);
+    padding:10px 18px;
+    border-radius:3px;
+    cursor:pointer;
+    font-size:0.9em;
+    transition:.2s;
+  }
+  #nav button:hover{background:var(--purple-mid);}
+  #nav button:disabled{opacity:0.35;cursor:default;}
+  #nav .jump{
+    display:flex;align-items:center;gap:6px;
+    background:var(--purple-dark);
+    border:1px solid var(--gold);
+    border-radius:3px;
+    padding:4px 8px;
+  }
+  #nav input[type=number]{
+    width:60px;
+    background:transparent;
+    border:none;
+    color:var(--gold-light);
+    font-family:'Cinzel', serif;
+    text-align:center;
+    outline:none;
+    font-size:0.95em;
+  }
+  #nav input[type=number]::-webkit-outer-spin-button,
+  #nav input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  #nav .jump button{padding:6px 10px;font-size:0.8em;}
+  #page-indicator{
+    color:var(--gold-light);
+    font-family:'Cinzel', serif;
+    font-size:0.85em;
+    letter-spacing:1px;
+    width:100%;
+    text-align:center;
+    margin-top:8px;
+  }
+
+  /* ---------- BİLDİR BUTTON ---------- */
+  #bildir-btn{
+    position:fixed;top:16px;right:16px;
+    background:var(--red);
+    color:#fff;
+    font-family:'Cinzel', serif;
+    padding:10px 18px;
+    border-radius:4px;
+    font-size:0.85em;
+    letter-spacing:1px;
+    cursor:pointer;
+    box-shadow:0 4px 14px rgba(185,28,28,0.5);
+    z-index:20;
+    border:1px solid rgba(255,255,255,0.4);
+    user-select:none;
+  }
+  #bildir-btn:hover{background:#991b1b;}
+
+  /* ---------- OVERLAY / MODAL ---------- */
+  .overlay{
+    position:fixed;inset:0;
+    background:rgba(10,3,20,0.75);
+    display:none;
+    align-items:center;justify-content:center;
+    z-index:50;
+    padding:16px;
+  }
+  .overlay.visible{display:flex;}
+  .modal-box{
+    background:var(--parchment);
+    border:2px solid var(--gold);
+    border-radius:6px;
+    max-width:480px;width:100%;
+    padding:26px;
+    position:relative;
+    max-height:85vh;
+    overflow-y:auto;
+  }
+  .modal-box h3{
+    font-family:'Cinzel', serif;
+    color:var(--purple);
+    margin-top:0;
+    border-bottom:1px solid var(--gold);
+    padding-bottom:8px;
+  }
+  .modal-close{
+    position:absolute;top:12px;right:14px;
+    background:none;border:none;
+    font-size:1.4em;color:var(--purple);
+    cursor:pointer;
+  }
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .tag-chip{
+    font-family:'Cinzel', serif;
+    font-size:0.8em;
+    padding:7px 14px;
+    border-radius:20px;
+    border:1px solid var(--purple);
+    background:transparent;
+    color:var(--purple);
+    cursor:pointer;
+    transition:.2s;
+  }
+  .tag-chip.selected{background:var(--purple);color:var(--gold-light);}
+  .modal-box textarea{
+    width:100%;min-height:100px;
+    font-family:'EB Garamond', serif;
+    font-size:1em;
+    padding:10px;
+    border:1px solid var(--purple);
+    border-radius:4px;
+    resize:vertical;
+    background:#fffdf7;
+  }
+  .modal-box .submit-btn{
+    margin-top:14px;
+    width:100%;
+    background:var(--purple);
+    color:var(--gold-light);
+    font-family:'Cinzel', serif;
+    border:none;
+    padding:12px;
+    border-radius:4px;
+    cursor:pointer;
+    letter-spacing:1px;
+  }
+  .modal-box .submit-btn:hover{background:var(--purple-mid);}
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+    background:var(--purple);color:var(--gold-light);
+    padding:10px 20px;border-radius:20px;
+    font-family:'Cinzel', serif;font-size:0.85em;
+    z-index:100;opacity:0;transition:opacity .3s;
+    border:1px solid var(--gold);
+  }
+  .toast.show{opacity:1;}
+
+  /* ---------- ADMIN / DELETED PANELS ---------- */
+  .admin-box{max-width:640px;}
+  .report-card{
+    background:#fffdf7;
+    border:1px solid var(--purple);
+    border-left:5px solid var(--purple);
+    border-radius:4px;
+    padding:12px 14px;
+    margin-bottom:10px;
+  }
+  .report-card.accepted{border-left-color:#15803d;}
+  .report-card .meta{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'Cinzel', serif;font-size:0.7em;color:var(--purple);
+    margin-bottom:6px;letter-spacing:1px;
+  }
+  .report-card .tag-label{
+    background:var(--purple);color:var(--gold-light);
+    padding:2px 10px;border-radius:10px;font-size:0.95em;
+  }
+  .report-card .txt{font-size:1em;line-height:1.4;margin:6px 0;}
+  .report-card .actions{display:flex;gap:8px;margin-top:8px;}
+  .report-card .actions button{
+    font-family:'Cinzel', serif;font-size:0.75em;
+    border:none;padding:6px 12px;border-radius:3px;cursor:pointer;color:#fff;
+  }
+  .btn-accept{background:#15803d;}
+  .btn-delete{background:var(--red);}
+  .btn-restore{background:var(--purple-mid);}
+  .empty-msg{font-style:italic;color:#7a6a55;text-align:center;padding:20px 0;}
+
+  @media (max-width:600px){
+    #cover h1{font-size:1.7em;}
+    #cover .subtitle{font-size:0.75em;letter-spacing:2px;}
+    .page-wrap{padding:26px 18px;min-height:340px;}
+    .page-wrap h2{font-size:1.2em;}
+    .page-wrap p{font-size:1.05em;}
+    #bildir-btn{padding:8px 12px;font-size:0.75em;}
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <div class="frame">
+    <h1>Anime İstihbaratı</h1>
+    <div class="subtitle">Protokol ve Kurallar Kitabı</div>
+    <svg viewBox="0 0 100 100" fill="none" stroke="var(--gold)" stroke-width="3">
+      <line x1="50" y1="10" x2="50" y2="75"/>
+      <line x1="20" y1="22" x2="80" y2="22"/>
+      <circle cx="50" cy="12" r="4" fill="var(--gold)"/>
+      <line x1="20" y1="22" x2="12" y2="45"/>
+      <line x1="20" y1="22" x2="28" y2="45"/>
+      <path d="M12 45 A8 8 0 0 0 28 45" />
+      <line x1="80" y1="22" x2="72" y2="45"/>
+      <line x1="80" y1="22" x2="88" y2="45"/>
+      <path d="M72 45 A8 8 0 0 0 88 45" />
+      <line x1="35" y1="82" x2="65" y2="82"/>
+      <line x1="50" y1="75" x2="50" y2="82"/>
+    </svg>
+    <button class="open-btn" id="openBtn">Kitabı Aç</button>
+  </div>
+</div>
+
+<!-- BİLDİR BUTONU -->
+<div id="bildir-btn">⚠ Bildir</div>
+
+<!-- BOOK -->
+<div id="book">
+  <div class="page-wrap" id="pageWrap">
+    <div class="page-number-tag" id="pageTag">Madde 1</div>
+    <h2 id="pageTitle"></h2>
+    <p id="pageText"></p>
+    <div class="ornament">⚜</div>
+  </div>
+
+  <div id="nav">
+    <button id="prevBtn">◀ Önceki</button>
+    <div class="jump">
+      <input type="number" id="jumpInput" placeholder="No" min="1">
+      <button id="jumpBtn">Git</button>
+    </div>
+    <button id="nextBtn">Sonraki ▶</button>
+    <div id="page-indicator"></div>
+  </div>
+</div>
+
+<!-- REPORT MODAL -->
+<div class="overlay" id="reportOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="closeReport">×</button>
+    <h3>Bildirim Gönder</h3>
+    <div class="tag-row" id="tagRow">
+      <button class="tag-chip" data-tag="Öneri">Öneri</button>
+      <button class="tag-chip" data-tag="Şikayet">Şikayet</button>
+      <button class="tag-chip" data-tag="Bildiri">Bildiri</button>
+      <button class="tag-chip" data-tag="Teşekkür">Teşekkür</button>
+    </div>
+    <textarea id="reportText" placeholder="Mesajını buraya yaz..."></textarea>
+    <button class="submit-btn" id="submitReport">Gönder</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="overlay" id="adminOverlay">
+  <div class="modal-box admin-box">
+    <button class="modal-close" id="closeAdmin">×</button>
+    <h3>Yönetim Paneli — Gelen Bildirimler</h3>
+    <div id="adminList"></div>
+  </div>
+</div>
+
+<!-- DELETED PANEL -->
+<div class="overlay" id="deletedOverlay">
+  <div class="modal-box admin-box">
+    <button class="modal-close" id="closeDeleted">×</button>
+    <h3>Silinen Bildirimler</h3>
+    <div id="deletedList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= VERİ ================= */
+const rules = [
+  {num:1, title:"Yaş Sınırı", text:"Sisteme giriş için 11-16 yaş aralığı zorunludur. (Özel durumlarda ve 1 yaş farkı aşılmamak şartıyla istisnalar değerlendirilebilir.)"},
+  {num:2, title:"Mutlak Gizlilik", text:"Ağ içindeki hiçbir bilgi, yazışma veya görsel dışarı izinsiz sızdırılamaz."},
+  {num:3, title:"Üslup", text:"Doğrudan kişiyi hedef alan hakaretler (ailevi, dini, milli, siyasi) ilk uyarı sonrası atılma sebebidir. Kişinin rızası olması ve huzuru bozmaması şartıyla ufak şakalaşmalara (mal, salak vb.) tolerans gösterilir."},
+  {num:4, title:"Aktiflik", text:"Okul/iş zamanı 7 günden, tatil dönemlerinde 3 günden uzun süre bildirim yapmadan yazmayanlar \"pasif üye\" sayılır. Bu durumun tekrarı uyarı ve ardından atılma ile sonuçlanır."},
+  {num:5, title:"Demokratik Karar", text:"Nihai genel kararlar üyelerindir. Oy birliği ile alınan kararlar tüzüğe işlenir."},
+  {num:6, title:"Sohbetsel Paylaşım", text:"Grup dışı dedikodu ve etkinlikler serbesttir. Temel amaç; sohbet, eğlence ve fandom çürümesini yok etmektir."},
+  {num:7, title:"Kimlik Koruma", text:"Grup dışı yaşananlardan yönetim sorumlu değildir. Grup içi veri güvenliği ihlallerinde (panel vb.) kişiye psikolojik ve yazılımsal destek sağlanır."},
+  {num:8, title:"Görev Sadakati", text:"Etkinlik ve önemli işaretlenen anketler bitiş süresine kadar tamamlanmalıdır. İlk 5'e girmeyenler için uyarı ve atılma süreci başlatılır."},
+  {num:9, title:"Arkadaşlıklar ve İlişkiler", text:"Üyelerin grup içi özel arkadaşlıkları/ilişkileri yönetimin sorumluluğunda değildir."},
+  {num:10, title:"Cinsel İçerik ve NSFW", text:"Grup içerisinde her türlü cinsel içerikli medya paylaşımı kesinlikle yasaktır."},
+  {num:11, title:"Türkiye Cumhuriyeti", text:"Türkiye Cumhuriyeti'ne yönelik konu dışı, asılsız iftira ve hakaretler yasaktır."},
+  {num:12, title:"Çoklu Gruplar", text:"Üye sayısı arttıkça 3-6 arası konu odaklı grup ve 1 adet duyuru grubu kurulacaktır."},
+  {num:13, title:"Kavga ve Çatışmalar", text:"Kavga durumunda arabuluculuk sağlanır. Sorun çözülmezse her iki taraf da uzaklaştırılır; geri dönüş hakkı saklıdır ancak tekrarında kalıcı ban uygulanır."},
+  {num:14, title:"Ek Protokol", text:"Kurallar her an güncellenebilir. Katılan herkes mevcut ve gelecekte eklenecek kuralları kabul etmiş sayılır. Güncellemeler madde numarası ile iletilir ve en fazla 3 kez bilgilendirme yapılır."}
+];
+
+let current = 0;
+
+/* ================= SAYFA RENDER ================= */
+function render(){
+  const r = rules[current];
+  document.getElementById('pageTag').textContent = r.num === 14 ? "Ek Protokol" : "Madde " + r.num;
+  document.getElementById('pageTitle').textContent = r.title;
+  document.getElementById('pageText').textContent = r.text;
+  document.getElementById('page-indicator').textContent = (current+1) + " / " + rules.length;
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === rules.length - 1;
+  const wrap = document.getElementById('pageWrap');
+  wrap.style.animation = 'none';
+  void wrap.offsetWidth;
+  wrap.style.animation = 'fadeIn .35s ease';
+}
+
+document.getElementById('prevBtn').onclick = () => { if(current>0){current--;render();} };
+document.getElementById('nextBtn').onclick = () => { if(current<rules.length-1){current++;render();} };
+
+document.getElementById('jumpBtn').onclick = doJump;
+document.getElementById('jumpInput').addEventListener('keydown', e=>{ if(e.key==='Enter') doJump(); });
+
+function doJump(){
+  const val = document.getElementById('jumpInput').value.trim();
+  if(val === "98657"){
+    openAdmin();
+    document.getElementById('jumpInput').value = "";
+    return;
+  }
+  const n = parseInt(val, 10);
+  if(!isNaN(n) && n>=1 && n<=rules.length){
+    current = n-1;
+    render();
+  } else if(val !== ""){
+    showToast("Geçersiz madde numarası");
+  }
+  document.getElementById('jumpInput').value = "";
+}
+
+/* ================= KAPAK ================= */
+document.getElementById('openBtn').onclick = openBook;
+document.getElementById('cover').addEventListener('click', (e)=>{
+  if(e.target.id === 'cover') openBook();
+});
+function openBook(){
+  document.getElementById('cover').classList.add('hidden');
+  document.getElementById('book').classList.add('visible');
+  render();
+}
+
+/* ================= OK TUŞLARI + GİZLİ TUŞ DİZİLERİ ================= */
+let pCount = 0, oCount = 0;
+document.addEventListener('keydown', (e)=>{
+  const typing = ['INPUT','TEXTAREA'].includes(document.activeElement.tagName);
+  const bookOpen = document.getElementById('book').classList.contains('visible');
+
+  if(!typing && bookOpen){
+    if(e.key === 'ArrowRight'){ if(current<rules.length-1){current++;render();} }
+    if(e.key === 'ArrowLeft'){ if(current>0){current--;render();} }
+  }
+
+  if(!typing){
+    if(e.key.toLowerCase() === 'p'){
+      pCount++;
+      if(pCount >= 15){ openAdmin(); pCount = 0; }
+    } else { pCount = 0; }
+
+    if(e.key.toLowerCase() === 'o'){
+      oCount++;
+      if(oCount >= 19){ openDeleted(); oCount = 0; }
+    } else { oCount = 0; }
+  }
+});
+
+/* ================= BİLDİR / RAPOR MODALI ================= */
+let selectedTag = null;
+document.getElementById('bildir-btn').onclick = ()=>{
+  document.getElementById('reportOverlay').classList.add('visible');
+};
+document.getElementById('closeReport').onclick = ()=>{
+  document.getElementById('reportOverlay').classList.remove('visible');
+};
+document.getElementById('reportOverlay').addEventListener('click', e=>{
+  if(e.target.id === 'reportOverlay') document.getElementById('reportOverlay').classList.remove('visible');
+});
+
+document.querySelectorAll('.tag-chip').forEach(chip=>{
+  chip.onclick = ()=>{
+    document.querySelectorAll('.tag-chip').forEach(c=>c.classList.remove('selected'));
+    chip.classList.add('selected');
+    selectedTag = chip.dataset.tag;
+  };
+});
+
+document.getElementById('submitReport').onclick = ()=>{
+  const text = document.getElementById('reportText').value.trim();
+  if(!selectedTag){ showToast("Lütfen bir etiket seç"); return; }
+  if(!text){ showToast("Mesaj boş olamaz"); return; }
+
+  const reports = getReports();
+  reports.push({
+    id: Date.now(),
+    tag: selectedTag,
+    text: text,
+    date: new Date().toLocaleString('tr-TR'),
+    accepted: false
+  });
+  saveReports(reports);
+
+  document.getElementById('reportText').value = "";
+  document.querySelectorAll('.tag-chip').forEach(c=>c.classList.remove('selected'));
+  selectedTag = null;
+  document.getElementById('reportOverlay').classList.remove('visible');
+  showToast("Bildirimin gönderildi, teşekkürler!");
+};
+
+/* ================= LOCALSTORAGE YARDIMCI ================= */
+function getReports(){ return JSON.parse(localStorage.getItem('ai_reports') || '[]'); }
+function saveReports(list){ localStorage.setItem('ai_reports', JSON.stringify(list)); }
+function getDeleted(){ return JSON.parse(localStorage.getItem('ai_reports_deleted') || '[]'); }
+function saveDeleted(list){ localStorage.setItem('ai_reports_deleted', JSON.stringify(list)); }
+
+/* ================= YÖNETİM PANELİ ================= */
+function openAdmin(){
+  renderAdmin();
+  document.getElementById('adminOverlay').classList.add('visible');
+}
+document.getElementById('closeAdmin').onclick = ()=>{
+  document.getElementById('adminOverlay').classList.remove('visible');
+};
+document.getElementById('adminOverlay').addEventListener('click', e=>{
+  if(e.target.id === 'adminOverlay') document.getElementById('adminOverlay').classList.remove('visible');
+});
+
+function renderAdmin(){
+  const list = getReports();
+  const el = document.getElementById('adminList');
+  if(list.length === 0){
+    el.innerHTML = '<div class="empty-msg">Henüz bildirim yok.</div>';
+    return;
+  }
+  el.innerHTML = list.slice().reverse().map(r => `
+    <div class="report-card ${r.accepted ? 'accepted':''}">
+      <div class="meta"><span class="tag-label">${r.tag}</span><span>${r.date}</span></div>
+      <div class="txt">${escapeHtml(r.text)}</div>
+      <div class="actions">
+        <button class="btn-accept" onclick="acceptReport(${r.id})">${r.accepted ? 'Kabul Edildi ✓' : 'Kabul Et'}</button>
+        <button class="btn-delete" onclick="deleteReport(${r.id})">Sil</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function acceptReport(id){
+  const list = getReports();
+  const item = list.find(r => r.id === id);
+  if(item) item.accepted = !item.accepted;
+  saveReports(list);
+  renderAdmin();
+}
+
+function deleteReport(id){
+  const list = getReports();
+  const idx = list.findIndex(r => r.id === id);
+  if(idx === -1) return;
+  const [removed] = list.splice(idx, 1);
+  saveReports(list);
+  const deleted = getDeleted();
+  deleted.push(removed);
+  saveDeleted(deleted);
+  renderAdmin();
+}
+
+/* ================= SİLİNENLER PANELİ ================= */
+function openDeleted(){
+  renderDeleted();
+  document.getElementById('deletedOverlay').classList.add('visible');
+}
+document.getElementById('closeDeleted').onclick = ()=>{
+  document.getElementById('deletedOverlay').classList.remove('visible');
+};
+document.getElementById('deletedOverlay').addEventListener('click', e=>{
+  if(e.target.id === 'deletedOverlay') document.getElementById('deletedOverlay').classList.remove('visible');
+});
+
+function renderDeleted(){
+  const list = getDeleted();
+  const el = document.getElementById('deletedList');
+  if(list.length === 0){
+    el.innerHTML = '<div class="empty-msg">Silinen bildirim yok.</div>';
+    return;
+  }
+  el.innerHTML = list.slice().reverse().map(r => `
+    <div class="report-card">
+      <div class="meta"><span class="tag-label">${r.tag}</span><span>${r.date}</span></div>
+      <div class="txt">${escapeHtml(r.text)}</div>
+      <div class="actions">
+        <button class="btn-restore" onclick="restoreReport(${r.id})">Geri Yükle</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function restoreReport(id){
+  const deleted = getDeleted();
+  const idx = deleted.findIndex(r => r.id === id);
+  if(idx === -1) return;
+  const [removed] = deleted.splice(idx, 1);
+  saveDeleted(deleted);
+  const list = getReports();
+  list.push(removed);
+  saveReports(list);
+  renderDeleted();
+}
+
+/* ================= YARDIMCI ================= */
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
+}
+
+/* ESC ile panelleri kapat */
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape'){
+    document.getElementById('reportOverlay').classList.remove('visible');
+    document.getElementById('adminOverlay').classList.remove('visible');
+    document.getElementById('deletedOverlay').classList.remove('visible');
+  }
+});
+</script>
+</body>
+</html>
