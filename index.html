@@ -419,7 +419,8 @@ const rules = [
   {num:11, title:"Türkiye Cumhuriyeti", text:"Türkiye Cumhuriyeti'ne yönelik konu dışı, asılsız iftira ve hakaretler yasaktır."},
   {num:12, title:"Çoklu Gruplar", text:"Üye sayısı arttıkça 3-6 arası konu odaklı grup ve 1 adet duyuru grubu kurulacaktır."},
   {num:13, title:"Kavga ve Çatışmalar", text:"Kavga durumunda arabuluculuk sağlanır. Sorun çözülmezse her iki taraf da uzaklaştırılır; geri dönüş hakkı saklıdır ancak tekrarında kalıcı ban uygulanır."},
-  {num:14, title:"Ek Protokol", text:"Kurallar her an güncellenebilir. Katılan herkes mevcut ve gelecekte eklenecek kuralları kabul etmiş sayılır. Güncellemeler madde numarası ile iletilir ve en fazla 3 kez bilgilendirme yapılır."}
+  {num:14, title:"Spam", text:"Tekrar eden mesaj (spam) yasaktır. İlk 3'ünde uyarı, sonrasında atılım söz konusudur."},
+  {num:15, title:"Ek Protokol", text:"Kurallar her an güncellenebilir. Katılan herkes mevcut ve gelecekte eklenecek kuralları kabul etmiş sayılır. Güncellemeler madde numarası ile iletilir ve en fazla 3 kez bilgilendirme yapılır."}
 ];
 
 let current = 0;
@@ -427,7 +428,7 @@ let current = 0;
 /* ================= SAYFA RENDER ================= */
 function render(){
   const r = rules[current];
-  document.getElementById('pageTag').textContent = r.num === 14 ? "Ek Protokol" : "Madde " + r.num;
+  document.getElementById('pageTag').textContent = r.title === "Ek Protokol" ? "Ek Protokol" : "Madde " + r.num;
   document.getElementById('pageTitle').textContent = r.title;
   document.getElementById('pageText').textContent = r.text;
   document.getElementById('page-indicator').textContent = (current+1) + " / " + rules.length;
