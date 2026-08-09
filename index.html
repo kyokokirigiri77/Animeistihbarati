@@ -406,21 +406,32 @@
 <script>
 /* ================= VERİ ================= */
 const rules = [
-  {num:1, title:"Yaş Sınırı", text:"Sisteme giriş için 11-16 yaş aralığı zorunludur. (Özel durumlarda ve 1 yaş farkı aşılmamak şartıyla istisnalar değerlendirilebilir.)"},
+  {num:1, title:"Yaş Sınırı", text:"Sisteme giriş için 11-20 yaş aralığı zorunludur. (Özel durumlarda ve 1 yaş farkı aşılmamak şartıyla istisnalar değerlendirilebilir.)"},
   {num:2, title:"Mutlak Gizlilik", text:"Ağ içindeki hiçbir bilgi, yazışma veya görsel dışarı izinsiz sızdırılamaz."},
   {num:3, title:"Üslup", text:"Doğrudan kişiyi hedef alan hakaretler (ailevi, dini, milli, siyasi) ilk uyarı sonrası atılma sebebidir. Kişinin rızası olması ve huzuru bozmaması şartıyla ufak şakalaşmalara (mal, salak vb.) tolerans gösterilir."},
-  {num:4, title:"Aktiflik", text:"Okul/iş zamanı 7 günden, tatil dönemlerinde 3 günden uzun süre bildirim yapmadan yazmayanlar \"pasif üye\" sayılır. Bu durumun tekrarı uyarı ve ardından atılma ile sonuçlanır."},
-  {num:5, title:"Demokratik Karar", text:"Nihai genel kararlar üyelerindir. Oy birliği ile alınan kararlar tüzüğe işlenir."},
+  {num:4, title:"Aktiflik", text:"Okul/iş zamanı 7 günden, tatil dönemlerinde 3 günden uzun süre bildirim yapmadan yazmayanlar \"pasif üye\" sayılır. Bu durumun tekrarı uyarı ve ardından atılma ile sonuçlanır. Mazeret en kısa ek 7 gün, en uzun 1 ay olarak yazılabilir."},
+  {num:5, title:"Demokratik Karar", text:"Nihai genel kararlar üyelerindir. Oy birliği ile alınan kararlar tüzüğe işlenir. Ancak yine de son karar başkanındır; kurallara uymayan tüm kararlar yasaklanır ve oy kullananlar uyarılır."},
   {num:6, title:"Sohbetsel Paylaşım", text:"Grup dışı dedikodu ve etkinlikler serbesttir. Temel amaç; sohbet, eğlence ve fandom çürümesini yok etmektir."},
   {num:7, title:"Kimlik Koruma", text:"Grup dışı yaşananlardan yönetim sorumlu değildir. Grup içi veri güvenliği ihlallerinde (panel vb.) kişiye psikolojik ve yazılımsal destek sağlanır."},
-  {num:8, title:"Görev Sadakati", text:"Etkinlik ve önemli işaretlenen anketler bitiş süresine kadar tamamlanmalıdır. İlk 5'e girmeyenler için uyarı ve atılma süreci başlatılır."},
+  {num:8, title:"Görev Sadakati", text:"Etkinlik ve önemli işaretlenen anketler bitiş süresine kadar tamamlanmalıdır. İlk 5'e girmeyenler için uyarı ve atılma süreci başlatılır. Etkinliğe katılmak isteyip katılmayanlar atılır; üst üste 3 kez girmeyen de atılır."},
   {num:9, title:"Arkadaşlıklar ve İlişkiler", text:"Üyelerin grup içi özel arkadaşlıkları/ilişkileri yönetimin sorumluluğunda değildir."},
-  {num:10, title:"Cinsel İçerik ve NSFW", text:"Grup içerisinde her türlü cinsel içerikli medya paylaşımı kesinlikle yasaktır."},
-  {num:11, title:"Türkiye Cumhuriyeti", text:"Türkiye Cumhuriyeti'ne yönelik konu dışı, asılsız iftira ve hakaretler yasaktır."},
-  {num:12, title:"Çoklu Gruplar", text:"Üye sayısı arttıkça 3-6 arası konu odaklı grup ve 1 adet duyuru grubu kurulacaktır."},
-  {num:13, title:"Kavga ve Çatışmalar", text:"Kavga durumunda arabuluculuk sağlanır. Sorun çözülmezse her iki taraf da uzaklaştırılır; geri dönüş hakkı saklıdır ancak tekrarında kalıcı ban uygulanır."},
-  {num:14, title:"Spam", text:"Tekrar eden mesaj (spam) yasaktır. İlk 3'ünde uyarı, sonrasında atılım söz konusudur."},
-  {num:15, title:"Ek Protokol", text:"Kurallar her an güncellenebilir. Katılan herkes mevcut ve gelecekte eklenecek kuralları kabul etmiş sayılır. Güncellemeler madde numarası ile iletilir ve en fazla 3 kez bilgilendirme yapılır."}
+  {num:10, title:"Cinsel İçerik ve NSFW", text:"Grup içerisinde her türlü cinsel içerikli medya paylaşımı kesinlikle yasaktır. Yapan kişilere 30 dakika boyunca her türlü kural dışı söylem geçerlidir, ardından atılım süreci başlatılır."},
+  {num:11, title:"Türkiye Cumhuriyeti", text:"Türkiye Cumhuriyeti'ne yönelik konu dışı, asılsız iftira ve hakaretler yasaktır. Haberlerde kaynak belirtimi zorunludur; yapmayanlar uyarılır, 3. kez yapılırsa atılır."},
+  {num:12, title:"Kavga ve Çatışmalar", text:"Kavga durumunda arabuluculuk sağlanır. Eğer çözülmezse kişiler atılır ve engellenir. Geri dönmeleri için şans çok nadiren verilir."},
+  {num:13, title:"Yaş Bilgisi Yalanı", text:"Grup içerisinde yaş bilgisini yalan söyleyen kişiler yazılarından anlaşılır. Zorluk çıkartmadan gitmeleri rica edilir; olmazsa anında atılımı olur."},
+  {num:14, title:"Siber Güvenlik", text:"Siteye herhangi bir siber saldırı, SQL saldırısı vb. yasaktır. Yapanların tüm kişisel verileri yetkililere teslim edilecektir!"},
+  {num:15, title:"Kuralları İnkar", text:"Kuralları inkar etmek yasaktır! Sonucu ağırdır ve değişkenlik gösterebilir."},
+  {num:16, title:"Ek Grup Kurma", text:"Grup içindeki kişilerin grup hakkında dedikodu vb. amaçla ek grup açması yasaktır. Bu durum yönetim tarafından fark edilirse kara listeye alınırsınız."},
+  {num:17, title:"Finansal Bilgi Paylaşımı", text:"Grup içinde IBAN, kart bilgileri gibi finansal bilgiler göndermek yasaktır. DM üzerinden zorla istenirse yönetime bildiriniz!"},
+  {num:18, title:"Grup Adının Kullanımı", text:"Grubun adını kullanarak izinsiz iş yapmak yasaktır. Yapılması durumunda 5846 sayılı Fikir ve Sanat Eserleri Kanunu'na göre yaptırım uygulanır."},
+  {num:19, title:"İtiraz Hakkı", text:"Kararlara itirazı olan herhangi bir kişi kaale alınmaz."},
+  {num:20, title:"Değiştirilemez Maddeler", text:"Madde 13, 14, 16, 18 ve 19 değiştirilemez."},
+  {num:21, title:"Site Kuralları Geçmez", text:"Sitede kurallar geçmez!"},
+  {num:22, title:"Başkanlık", text:"Başkan değiştirilemez, yalnızca devredilir."},
+  {num:23, title:"Reklam Yasağı", text:"Reklam yapmak yasaktır! Atılırsınız."},
+  {num:24, title:"Spam", text:"Tekrar eden mesaj (spam) yasaktır. İlk 3'ünde uyarı, sonrasında atılım söz konusudur."},
+  {num:25, title:"Kara Liste", text:"Kara liste burada yalnızca 1 kuralda geçer. Yapılması durumunda gruba bir daha alımınız olmaz, anında atılırsınız. Bir daha hiç unutulmazsınız! Buraya girmek büyük bir başarı ve piçlik ister. Dikkat edin!"},
+  {num:26, title:"Ek Protokol", text:"Kurallar her an güncellenebilir. Katılan herkes mevcut ve gelecekte eklenecek kuralları kabul etmiş sayılır. Güncellemeler yapılmadan önce ve siteye yeni kod atıldıktan sonra bilgilendirilir."}
 ];
 
 let current = 0;
@@ -428,7 +439,7 @@ let current = 0;
 /* ================= SAYFA RENDER ================= */
 function render(){
   const r = rules[current];
-  document.getElementById('pageTag').textContent = r.title === "Ek Protokol" ? "Ek Protokol" : "Madde " + r.num;
+  document.getElementById('pageTag').textContent = (r.title === "Ek Protokol" || r.title === "Kara Liste") ? r.title : "Madde " + r.num;
   document.getElementById('pageTitle').textContent = r.title;
   document.getElementById('pageText').textContent = r.text;
   document.getElementById('page-indicator').textContent = (current+1) + " / " + rules.length;
